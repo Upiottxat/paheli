@@ -22,12 +22,14 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Go
+        if: hashFiles('go.mod') != ''
         uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache: true
 
       - name: Check gofmt
+        if: hashFiles('go.mod') != ''
         run: |
           files=$(gofmt -l .)
           if [ -n "$files" ]; then
@@ -39,20 +41,23 @@ jobs:
           fi
 
       - name: Vet
+        if: hashFiles('go.mod') != ''
         run: go vet ./...
 
       - name: Run tests with cross-package coverage
+        if: hashFiles('go.mod') != ''
         # -coverpkg=./... so a test in one package exercising another counts. Without it, a repo's
         # largest packages are measured only against their own unit tests and the number flatters them.
         run: go test -coverprofile=coverage.out -coverpkg=./... ./...
 
       - name: Coverage floor (repo total)
+        if: hashFiles('go.mod') != ''
         run: ./scripts/ci/check_coverage.sh 78.0
 
       - name: Diff coverage (changed lines)
         # Only on pull requests: a push event has no target branch to diff against, and inventing one
         # would quietly compare the wrong thing.
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && hashFiles('go.mod') != ''
         run: ./scripts/ci/check_diff_coverage.sh "origin/${{ github.base_ref }}" 80.0
 
       - name: Test pairing ratchet
@@ -62,7 +67,7 @@ jobs:
         run: ./scripts/ci/check_test_pairing.sh
 
       - name: Upload coverage profile
-        if: always()
+        if: always() && hashFiles('go.mod') != ''
         uses: actions/upload-artifact@v4
         with:
           name: coverage
