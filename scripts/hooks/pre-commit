@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MIN_COVERAGE="${COVERAGE_MIN:-78.0}"
+
+# Skip Go build/test checks cleanly until go.mod and Go sources exist.
+if [ ! -f go.mod ] || [ -z "$(find . -name '*.go' -not -path './.git/*' -print -quit)" ]; then
+  echo "pre-commit: no Go files yet - running test pairing check only"
+  if [ -x ./scripts/ci/check_test_pairing.sh ]; then
+    ./scripts/ci/check_test_pairing.sh
+  fi
+  exit 0
+fi
+
+echo "pre-commit: checking gofmt..."
+files=$(gofmt -l .)
+if [ -n "$files" ]; then
+  echo "ERROR: The following files are not formatted:" >&2
+  echo "$files" >&2
+  echo "Run: gofmt -w ." >&2
+  exit 1
+fi
+
+echo "pre-commit: running go vet ./..."
+go vet ./...
+
+tmpcov=$(mktemp)
+trap 'rm -f "$tmpcov"' EXIT
+
+echo "pre-commit: running tests with cross-package coverage..."
+go test -coverprofile="$tmpcov" -coverpkg=./... ./...
+
+echo "pre-commit: checking coverage floor (${MIN_COVERAGE}%)..."
+COVERAGE_PROFILE="$tmpcov" ./scripts/ci/check_coverage.sh "$MIN_COVERAGE"
+
+echo "pre-commit: checking test pairing..."
+./scripts/ci/check_test_pairing.sh
+
+echo "pre-commit: all checks passed."

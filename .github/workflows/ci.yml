@@ -1,0 +1,70 @@
+name: Go CI
+
+# develop is in the push list because merges land there and nothing was verifying them: CI ran on the
+# pull request only, so two PRs that each passed alone could combine into a red develop and the first
+# hint of it came on the next PR, after the breakage was already merged.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  test-and-format:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so the diff-coverage step can find the merge base with the PR's target.
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Check gofmt
+        run: |
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then
+            echo "The following files are not formatted:"
+            echo "$files"
+            echo ""
+            echo "Run: gofmt -w ."
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Run tests with cross-package coverage
+        # -coverpkg=./... so a test in one package exercising another counts. Without it, a repo's
+        # largest packages are measured only against their own unit tests and the number flatters them.
+        run: go test -coverprofile=coverage.out -coverpkg=./... ./...
+
+      - name: Coverage floor (repo total)
+        run: ./scripts/ci/check_coverage.sh 78.0
+
+      - name: Diff coverage (changed lines)
+        # Only on pull requests: a push event has no target branch to diff against, and inventing one
+        # would quietly compare the wrong thing.
+        if: github.event_name == 'pull_request'
+        run: ./scripts/ci/check_diff_coverage.sh "origin/${{ github.base_ref }}" 80.0
+
+      - name: Test pairing ratchet
+        # Independent of the tests, so it still reports when a build breaks earlier: the answer to
+        # "does this new file have a test file" does not depend on whether the suite is green.
+        if: always()
+        run: ./scripts/ci/check_test_pairing.sh
+
+      - name: Upload coverage profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.out
+          if-no-files-found: warn

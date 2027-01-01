@@ -1,0 +1,14 @@
+# Secrets / local config
+.env
+.env.local
+
+# Built binaries
+/paheli
+/paheli.exe
+*.out
+
+# Coverage / temp
+coverage.out
+*.tmp
+__pycache__/
+*.pyc

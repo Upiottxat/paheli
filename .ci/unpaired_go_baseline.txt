@@ -1,0 +1,3 @@
+# Unpaired Go files baseline for paheli.
+# Green-field repo: starts empty so every new non-test .go file has a sibling <name>_test.go.
+# Never add entries just to silence CI; only delete entries if ever cleared.
