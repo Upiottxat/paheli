@@ -82,11 +82,12 @@ type responseFormat struct {
 }
 
 type chatRequest struct {
-	Model          string          `json:"model"`
-	Messages       []chatMessage   `json:"messages"`
-	Temperature    float64         `json:"temperature"`
-	MaxTokens      int             `json:"max_tokens,omitempty"`
-	ResponseFormat *responseFormat `json:"response_format,omitempty"`
+	Model           string          `json:"model"`
+	Messages        []chatMessage   `json:"messages"`
+	Temperature     float64         `json:"temperature"`
+	MaxTokens       int             `json:"max_tokens,omitempty"`
+	ReasoningEffort string          `json:"reasoning_effort,omitempty"`
+	ResponseFormat  *responseFormat `json:"response_format,omitempty"`
 }
 
 type chatResponse struct {
@@ -112,9 +113,11 @@ func (c *Client) ChatJSON(ctx context.Context, req Request, out any) error {
 	raw, err := c.doChat(ctx, req, true)
 	if err != nil {
 		var statusErr *httpStatusError
-		if errors.As(err, &statusErr) && statusErr.code == http.StatusBadRequest &&
-			strings.Contains(strings.ToLower(statusErr.body), "response_format") {
-			raw, err = c.doChat(ctx, req, false)
+		if errors.As(err, &statusErr) && statusErr.code == http.StatusBadRequest {
+			lower := strings.ToLower(statusErr.body)
+			if strings.Contains(lower, "response_format") || strings.Contains(lower, "json_validate_failed") {
+				raw, err = c.doChat(ctx, req, false)
+			}
 		}
 		if err != nil {
 			return err
@@ -123,6 +126,13 @@ func (c *Client) ChatJSON(ctx context.Context, req Request, out any) error {
 
 	cleaned := extractJSONObject(raw)
 	if err := json.Unmarshal([]byte(cleaned), out); err != nil {
+		// Some reasoning models occasionally return empty content on the first try; retry once.
+		if retryRaw, retryErr := c.doChat(ctx, req, false); retryErr == nil {
+			cleaned = extractJSONObject(retryRaw)
+			if json.Unmarshal([]byte(cleaned), out) == nil {
+				return nil
+			}
+		}
 		return fmt.Errorf("llm: decode JSON response: %w", err)
 	}
 	return nil
@@ -150,6 +160,9 @@ func (c *Client) doChat(ctx context.Context, req Request, useJSONMode bool) (str
 	if useJSONMode {
 		payload.ResponseFormat = &responseFormat{Type: "json_object"}
 	}
+	if strings.Contains(strings.ToLower(req.Model), "gpt-oss") {
+		payload.ReasoningEffort = "low"
+	}
 
 	bodyBytes, err := json.Marshal(payload)
 	if err != nil {
@@ -161,6 +174,11 @@ func (c *Client) doChat(ctx context.Context, req Request, useJSONMode bool) (str
 	for attempt := 0; attempt <= c.maxRetries; attempt++ {
 		if attempt > 0 {
 			delay := c.baseDelay << (attempt - 1)
+			var statusErr *httpStatusError
+			if c.baseDelay >= 100*time.Millisecond && errors.As(lastErr, &statusErr) && statusErr.code == http.StatusTooManyRequests {
+				delay = time.Duration(attempt) * 10 * time.Second
+				fmt.Printf("llm: HTTP 429 rate-limit, retrying in %s (attempt %d/%d)...\n", delay, attempt+1, c.maxRetries+1)
+			}
 			select {
 			case <-ctx.Done():
 				return "", ctx.Err()
@@ -186,6 +204,7 @@ func (c *Client) sendOnce(ctx context.Context, endpoint string, bodyBytes []byte
 		return "", false, fmt.Errorf("llm: build request: %w", err)
 	}
 	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("User-Agent", "paheli/1.0")
 	if c.apiKey != "" {
 		httpReq.Header.Set("Authorization", "Bearer "+c.apiKey)
 	}
