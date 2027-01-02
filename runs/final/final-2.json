@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#######W#",
+    "#GLASS#A#",
+    "K##C#OIL#",
+    "U##T#N#L#",
+    "BEDINGHAM",
+    "R##V###B#",
+    "I##I###I#",
+    "C##SCORES",
+    "K##T###S#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "WALLABIES",
+      "clue": "Australian rugby side chasing 2027 World Cup hopes",
+      "topic": "sports",
+      "source": {
+        "title": "Matildas and Wallabies lead World Cup hopes: Australia’s sporting highlights for 2027",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/australia-sporting-highlights-2027-matildas-wallabies-cricket-tennis-gout",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "GLASS",
+      "clue": "Composer whose music the writer calls ecstatic",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip Glass’s music’",
+        "url": "https://www.theguardian.com/music/2026/dec/31/ive-spent-a-good-portion-of-my-life-seeking-out-the-particular-ecstasy-of-philip-glasss-music",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "ACTIVIST",
+      "clue": "Role of the Cuban figure released in January",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cuba releases dissident arrested shortly after US attack on Havana base",
+        "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SONG",
+      "clue": "Murray’s work rejected before Beatles fame",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mitch Murray obituary",
+        "url": "https://www.theguardian.com/music/2026/dec/31/mitch-murray-obituary",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "KUBRICK",
+      "clue": "Director who clashed over his Vietnam‑war epic",
+      "topic": "entertainment",
+      "source": {
+        "title": "Letters reveal feud between Stanley Kubrick and Full Metal Jacket writer",
+        "url": "https://www.theguardian.com/film/2026/dec/31/stanley-kubrick-feud-full-metal-jacket-writer-gustav-hasford-letters",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 3,
+      "col": 6,
+      "answer": "OIL",
+      "clue": "Commodity that spiked after Trump’s remarks",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+        "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "BEDINGHAM",
+      "clue": "South African batsman's 182 in Centurion",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider | Daniel Gallan",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "SCORES",
+      "clue": "Runs that decide a test match in Centurion",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider | Daniel Gallan",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "5D",
+          "guess": "KUBRICK"
+        },
+        {
+          "word": "6A",
+          "guess": "OIL"
+        },
+        {
+          "word": "7A",
+          "guess": "BEDINGHAM"
+        },
+        {
+          "word": "1D",
+          "guess": "WALLABIES"
+        },
+        {
+          "word": "3D",
+          "guess": "ACTIVIST"
+        },
+        {
+          "word": "4D",
+          "guess": "SONG"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WALLABIES"
+        },
+        {
+          "word": "2A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "3D",
+          "guess": "DISIDENT"
+        },
+        {
+          "word": "4D",
+          "guess": "AHDN"
+        },
+        {
+          "word": "5D",
+          "guess": "KUBRICK"
+        },
+        {
+          "word": "6A",
+          "guess": "OIL"
+        },
+        {
+          "word": "7A",
+          "guess": "DEVILLIER"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WALLABIES"
+        },
+        {
+          "word": "2A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "3D",
+          "guess": "ACTIVIST"
+        },
+        {
+          "word": "5D",
+          "guess": "KUBRICK"
+        },
+        {
+          "word": "6A",
+          "guess": "OIL"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

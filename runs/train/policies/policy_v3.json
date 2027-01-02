@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "topic_targets": {
+    "current_affairs": 3,
+    "entertainment": 3,
+    "other": 0,
+    "sports": 2
+  },
+  "target_headline_share": 0.7,
+  "min_word_length": 3,
+  "max_word_length": 8,
+  "clue_difficulty": "easy",
+  "clue_rules": [
+    "Write concise, clear clues tied to that day's news.",
+    "Prefer straightforward language for current‑affairs clues to keep difficulty low.",
+    "For sports clues, include a recognizable team or athlete name to boost in‑topic solve rate.",
+    "For entertainment clues, reference a well‑known title or celebrity featured in the article."
+  ],
+  "candidate_rules": [
+    "Choose concrete nouns or verbs central to the article.",
+    "Allow proper nouns and common phrases for current‑affairs entries.",
+    "Prioritize proper nouns (team names, athlete surnames) for sports entries.",
+    "Select popular culture references (movie titles, artist names) for entertainment entries."
+  ],
+  "rationale": "Adding one extra sports slot and one extra entertainment slot gives the under‑performing sports and entertainment fans more in‑topic opportunities, reducing miss streaks. Keeping current‑affairs at two slots focuses on quality clues while the higher headline share (0.7) leverages the strong headline solve rate to offset the low body‑only solves. Maintaining easy difficulty preserves the current fan performance baseline."
+}

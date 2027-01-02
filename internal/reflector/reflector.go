@@ -76,6 +76,7 @@ func (a *Agent) Reflect(ctx context.Context, current policy.CreatorPolicy, histo
 		System:      sysPrompt,
 		User:        sb.String(),
 		Temperature: 0.2,
+		MaxTokens:   2048,
 	}, &raw)
 	if err != nil {
 		return Result{}, fmt.Errorf("reflector: llm reflect: %w", err)

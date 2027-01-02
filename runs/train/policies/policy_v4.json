@@ -1,0 +1,27 @@
+{
+  "version": 4,
+  "topic_targets": {
+    "current_affairs": 2,
+    "entertainment": 3,
+    "other": 0,
+    "sports": 3
+  },
+  "target_headline_share": 0.6,
+  "min_word_length": 3,
+  "max_word_length": 8,
+  "clue_difficulty": "medium",
+  "clue_rules": [
+    "Write concise clues tied to the day’s news.",
+    "For current‑affairs, keep language straightforward but add a specific detail to raise in‑topic solve rate.",
+    "Include a recognizable team or athlete name in every sports clue.",
+    "Reference a well‑known title, celebrity or pop‑culture hook in entertainment clues.",
+    "Add a mild difficulty twist (e.g., synonym or indirect reference) to move clues from easy to medium without obscuring the news link."
+  ],
+  "candidate_rules": [
+    "Prioritize concrete nouns or verbs central to the article.",
+    "Allow proper nouns and common phrases for current‑affairs entries.",
+    "Select team names or athlete surnames for sports entries.",
+    "Choose popular titles, artist names or franchise references for entertainment entries."
+  ],
+  "rationale": "Adding a third entertainment slot gives the entertainment fan enough in‑topic opportunities to reach its 4‑5 solve target, while keeping sports at 3 leverages its perfect solve rate. Reducing current‑affairs to 2 slots focuses on higher‑quality clues and avoids over‑loading a topic that already meets its target. Lowering headline share to 0.6 forces more body clues, improving body‑only solve rates. Moving clue difficulty to medium adds a modest challenge that should boost in‑topic solve rates for entertainment without hurting sports or current‑affairs performance."
+}

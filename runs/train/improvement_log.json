@@ -1,0 +1,729 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "puzzle_id": "round-1",
+      "news_date": "2026-12-25",
+      "scores": {
+        "current_affairs_fan": 4,
+        "entertainment_fan": 5,
+        "sports_fan": 5
+      },
+      "gave_up": {
+        "current_affairs_fan": false,
+        "entertainment_fan": false,
+        "sports_fan": false
+      },
+      "loss": 1,
+      "diagnosis": "Current_affairs_fan fell short of its solve target (4 vs 5) causing overall loss. Sports and entertainment met their targets, and overall headline solve rate is high, so the imbalance is due to insufficient current‑affairs word count and slightly harder clues for that topic.",
+      "changes": [
+        {
+          "field": "topic_targets.entertainment",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "field": "topic_targets.current_affairs",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "field": "topic_targets.other",
+          "old": "2",
+          "new": "0"
+        },
+        {
+          "field": "target_headline_share",
+          "old": "0.50",
+          "new": "0.60"
+        },
+        {
+          "field": "clue_difficulty",
+          "old": "medium",
+          "new": "easy"
+        },
+        {
+          "field": "clue_rules",
+          "old": "1 rules",
+          "new": "2 rules"
+        },
+        {
+          "field": "candidate_rules",
+          "old": "1 rules",
+          "new": "2 rules"
+        }
+      ],
+      "policy_after": "runs/train/policies/policy_v1.json",
+      "telemetry": {
+        "puzzle_id": "round-1",
+        "news_date": "2026-12-25",
+        "loss": 1,
+        "gave_up_count": 0,
+        "personas": [
+          {
+            "persona": "sports_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 1
+          },
+          {
+            "persona": "entertainment_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 3,
+            "attempts": 8,
+            "empty_guesses": 3
+          },
+          {
+            "persona": "current_affairs_fan",
+            "words_solved": 4,
+            "target_delta": -1,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 4
+          }
+        ],
+        "by_topic": {
+          "current_affairs": {
+            "words": 2,
+            "in_topic_solve_rate": 1,
+            "out_of_topic_solve_rate": 1,
+            "overall_solve_pct": 1
+          },
+          "entertainment": {
+            "words": 2,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.25,
+            "overall_solve_pct": 0.3333333333333333
+          },
+          "sports": {
+            "words": 4,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.5,
+            "overall_solve_pct": 0.5
+          }
+        },
+        "headline_solve_rate": 0.7777777777777778,
+        "body_only_solve_rate": 0,
+        "solved_by_word": {
+          "1A": null,
+          "2D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "3A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "4D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "5D": null,
+          "6A": [
+            "sports_fan",
+            "entertainment_fan"
+          ],
+          "6D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "7A": null
+        },
+        "wrong_guesses": {
+          "5D": [
+            "HYDRAT"
+          ],
+          "7A": [
+            "HYDRAT"
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "puzzle_id": "round-2",
+      "news_date": "2026-12-26",
+      "scores": {
+        "current_affairs_fan": 5,
+        "entertainment_fan": 5,
+        "sports_fan": 5
+      },
+      "gave_up": {
+        "current_affairs_fan": false,
+        "entertainment_fan": false,
+        "sports_fan": false
+      },
+      "loss": 0,
+      "diagnosis": "All personas met their solve targets this round, but the in‑topic solve rates are uneven: sports and current‑affairs entries are only solved half the time, while entertainment is perfect. The low in‑topic rates suggest the current allocation (sports 2, current_affairs 3) leaves too few high‑interest slots for those topics, forcing fans to rely on out‑of‑topic clues. This creates unnecessary miss streak risk despite the overall loss‑free round.",
+      "changes": [
+        {
+          "field": "topic_targets.entertainment",
+          "old": "3",
+          "new": "2"
+        },
+        {
+          "field": "topic_targets.current_affairs",
+          "old": "3",
+          "new": "4"
+        },
+        {
+          "field": "clue_rules",
+          "old": "2 rules",
+          "new": "3 rules"
+        },
+        {
+          "field": "candidate_rules",
+          "old": "2 rules",
+          "new": "3 rules"
+        }
+      ],
+      "policy_after": "runs/train/policies/policy_v2.json",
+      "telemetry": {
+        "puzzle_id": "round-2",
+        "news_date": "2026-12-26",
+        "loss": 0,
+        "gave_up_count": 0,
+        "personas": [
+          {
+            "persona": "sports_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 0
+          },
+          {
+            "persona": "entertainment_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 0
+          },
+          {
+            "persona": "current_affairs_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 0
+          }
+        ],
+        "by_topic": {
+          "current_affairs": {
+            "words": 4,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.5,
+            "overall_solve_pct": 0.5
+          },
+          "entertainment": {
+            "words": 2,
+            "in_topic_solve_rate": 1,
+            "out_of_topic_solve_rate": 1,
+            "overall_solve_pct": 1
+          },
+          "sports": {
+            "words": 2,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.5,
+            "overall_solve_pct": 0.5
+          }
+        },
+        "headline_solve_rate": 0.8333333333333334,
+        "body_only_solve_rate": 0,
+        "solved_by_word": {
+          "1A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "1D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "2A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "3D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "4A": null,
+          "5D": null,
+          "6A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "7A": null
+        },
+        "wrong_guesses": {
+          "4A": [
+            "DRUGS",
+            "DRUGS",
+            "DRUGS"
+          ],
+          "5D": [
+            "LEAD",
+            "LEAD",
+            "LEAD"
+          ],
+          "7A": [
+            "ALJAZEERA",
+            "ALJAZEERA",
+            "ALJAZEE"
+          ]
+        }
+      }
+    },
+    {
+      "round": 3,
+      "puzzle_id": "round-3",
+      "news_date": "2026-12-27",
+      "scores": {
+        "current_affairs_fan": 3,
+        "entertainment_fan": 3,
+        "sports_fan": 2
+      },
+      "gave_up": {
+        "current_affairs_fan": false,
+        "entertainment_fan": false,
+        "sports_fan": true
+      },
+      "loss": 7,
+      "diagnosis": "Sports fan gave up and missed target, current‑affairs fan solved none of its in‑topic entries (in‑topic solve rate 0), and headline solve rate dropped to 44%. The slot allocation (sports 2, current_affairs 2, entertainment 2) leaves too few high‑interest clues for the fans that are under‑performing, forcing reliance on out‑of‑topic clues and causing miss streaks.",
+      "changes": [
+        {
+          "field": "topic_targets.entertainment",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "field": "topic_targets.current_affairs",
+          "old": "4",
+          "new": "3"
+        },
+        {
+          "field": "target_headline_share",
+          "old": "0.60",
+          "new": "0.70"
+        },
+        {
+          "field": "clue_rules",
+          "old": "3 rules",
+          "new": "4 rules"
+        },
+        {
+          "field": "candidate_rules",
+          "old": "3 rules",
+          "new": "4 rules"
+        }
+      ],
+      "policy_after": "runs/train/policies/policy_v3.json",
+      "telemetry": {
+        "puzzle_id": "round-3",
+        "news_date": "2026-12-27",
+        "loss": 7,
+        "gave_up_count": 1,
+        "personas": [
+          {
+            "persona": "sports_fan",
+            "words_solved": 2,
+            "target_delta": -3,
+            "gave_up": true,
+            "max_miss_streak": 3,
+            "attempts": 6,
+            "empty_guesses": 0
+          },
+          {
+            "persona": "entertainment_fan",
+            "words_solved": 3,
+            "target_delta": -2,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 1
+          },
+          {
+            "persona": "current_affairs_fan",
+            "words_solved": 3,
+            "target_delta": -2,
+            "gave_up": false,
+            "max_miss_streak": 3,
+            "attempts": 8,
+            "empty_guesses": 1
+          }
+        ],
+        "by_topic": {
+          "current_affairs": {
+            "words": 4,
+            "in_topic_solve_rate": 0,
+            "out_of_topic_solve_rate": 0,
+            "overall_solve_pct": 0
+          },
+          "entertainment": {
+            "words": 2,
+            "in_topic_solve_rate": 1,
+            "out_of_topic_solve_rate": 0.75,
+            "overall_solve_pct": 0.8333333333333334
+          },
+          "sports": {
+            "words": 2,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.5,
+            "overall_solve_pct": 0.5
+          }
+        },
+        "headline_solve_rate": 0.4444444444444444,
+        "body_only_solve_rate": 0,
+        "solved_by_word": {
+          "1A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "2D": null,
+          "3D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "4D": null,
+          "5D": null,
+          "6A": null,
+          "7A": null,
+          "8A": [
+            "entertainment_fan",
+            "current_affairs_fan"
+          ]
+        },
+        "wrong_guesses": {
+          "2D": [
+            "SARACENS",
+            "SLADE",
+            "CHIEFS"
+          ],
+          "4D": [
+            "NETANYAHU",
+            "NETANYAHU",
+            "EISENKOT"
+          ],
+          "5D": [
+            "CAMEROON",
+            "CAMEROON",
+            "CAMEROON"
+          ],
+          "6A": [
+            "LETTER"
+          ],
+          "7A": [
+            "YVON",
+            "TIAK"
+          ]
+        }
+      }
+    },
+    {
+      "round": 4,
+      "puzzle_id": "round-4",
+      "news_date": "2026-12-28",
+      "scores": {
+        "current_affairs_fan": 6,
+        "entertainment_fan": 5,
+        "sports_fan": 6
+      },
+      "gave_up": {
+        "current_affairs_fan": false,
+        "entertainment_fan": false,
+        "sports_fan": false
+      },
+      "loss": 0,
+      "diagnosis": "Sports performed perfectly (in‑topic 100%) but only 3 slots were used, limiting its ceiling. Entertainment had 2 slots yet in‑topic solve rate was only 50% and overall 33%, indicating under‑allocation. Current‑affairs had 3 slots with decent 66% in‑topic solves, but the body‑only solve rate (41%) is low, suggesting headline clues are over‑weighted. The round succeeded overall, but the imbalance risks future miss‑streaks for entertainment and over‑reliance on headlines.",
+      "changes": [
+        {
+          "field": "topic_targets.sports",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "field": "topic_targets.current_affairs",
+          "old": "3",
+          "new": "2"
+        },
+        {
+          "field": "target_headline_share",
+          "old": "0.70",
+          "new": "0.60"
+        },
+        {
+          "field": "clue_difficulty",
+          "old": "easy",
+          "new": "medium"
+        },
+        {
+          "field": "clue_rules",
+          "old": "4 rules",
+          "new": "5 rules"
+        },
+        {
+          "field": "candidate_rules",
+          "old": "4 rules",
+          "new": "4 rules"
+        }
+      ],
+      "policy_after": "runs/train/policies/policy_v4.json",
+      "telemetry": {
+        "puzzle_id": "round-4",
+        "news_date": "2026-12-28",
+        "loss": 0,
+        "gave_up_count": 0,
+        "personas": [
+          {
+            "persona": "sports_fan",
+            "words_solved": 6,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 1,
+            "attempts": 8,
+            "empty_guesses": 1
+          },
+          {
+            "persona": "entertainment_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 1,
+            "attempts": 8,
+            "empty_guesses": 2
+          },
+          {
+            "persona": "current_affairs_fan",
+            "words_solved": 6,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 1,
+            "attempts": 8,
+            "empty_guesses": 2
+          }
+        ],
+        "by_topic": {
+          "current_affairs": {
+            "words": 3,
+            "in_topic_solve_rate": 0.6666666666666666,
+            "out_of_topic_solve_rate": 0.6666666666666666,
+            "overall_solve_pct": 0.6666666666666666
+          },
+          "entertainment": {
+            "words": 2,
+            "in_topic_solve_rate": 0.5,
+            "out_of_topic_solve_rate": 0.25,
+            "overall_solve_pct": 0.3333333333333333
+          },
+          "sports": {
+            "words": 3,
+            "in_topic_solve_rate": 1,
+            "out_of_topic_solve_rate": 1,
+            "overall_solve_pct": 1
+          }
+        },
+        "headline_solve_rate": 1,
+        "body_only_solve_rate": 0.4166666666666667,
+        "solved_by_word": {
+          "1D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "2D": null,
+          "3D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "4D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "5A": [
+            "sports_fan",
+            "current_affairs_fan"
+          ],
+          "6A": [
+            "sports_fan"
+          ],
+          "7D": [
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "8A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ]
+        },
+        "wrong_guesses": {
+          "5A": [
+            "CUBA"
+          ],
+          "7D": [
+            "SEA"
+          ]
+        }
+      }
+    },
+    {
+      "round": 5,
+      "puzzle_id": "round-5",
+      "news_date": "2026-12-29",
+      "scores": {
+        "current_affairs_fan": 3,
+        "entertainment_fan": 5,
+        "sports_fan": 3
+      },
+      "gave_up": {
+        "current_affairs_fan": false,
+        "entertainment_fan": false,
+        "sports_fan": true
+      },
+      "loss": 4,
+      "diagnosis": "Sports fan gave up and missed its target despite a decent in‑topic solve rate, indicating too few sports slots. Current‑affairs fan solved only 3 of 8 attempts with 0 % in‑topic solves, showing both under‑allocation and overly hard clues. Entertainment is meeting its target but its in‑topic rate (66 %) suggests it could sustain a slight reduction. Headline share remains high (73 %) while body‑only solves are 0, so more body clues are needed. Overall loss and give‑ups stem from insufficient slot allocation for the weaker topics and clue difficulty that is too high for current‑affairs.",
+      "changes": [
+        {
+          "field": "topic_targets.entertainment",
+          "old": "3",
+          "new": "2"
+        },
+        {
+          "field": "topic_targets.current_affairs",
+          "old": "2",
+          "new": "3"
+        },
+        {
+          "field": "target_headline_share",
+          "old": "0.60",
+          "new": "0.50"
+        },
+        {
+          "field": "clue_difficulty",
+          "old": "medium",
+          "new": "easy"
+        },
+        {
+          "field": "clue_rules",
+          "old": "5 rules",
+          "new": "5 rules"
+        }
+      ],
+      "policy_after": "runs/train/policies/policy_v5.json",
+      "telemetry": {
+        "puzzle_id": "round-5",
+        "news_date": "2026-12-29",
+        "loss": 4,
+        "gave_up_count": 1,
+        "personas": [
+          {
+            "persona": "sports_fan",
+            "words_solved": 3,
+            "target_delta": -2,
+            "gave_up": true,
+            "max_miss_streak": 3,
+            "attempts": 6,
+            "empty_guesses": 3
+          },
+          {
+            "persona": "entertainment_fan",
+            "words_solved": 5,
+            "target_delta": 0,
+            "gave_up": false,
+            "max_miss_streak": 2,
+            "attempts": 8,
+            "empty_guesses": 1
+          },
+          {
+            "persona": "current_affairs_fan",
+            "words_solved": 3,
+            "target_delta": -2,
+            "gave_up": false,
+            "max_miss_streak": 5,
+            "attempts": 8,
+            "empty_guesses": 5
+          }
+        ],
+        "by_topic": {
+          "current_affairs": {
+            "words": 2,
+            "in_topic_solve_rate": 0,
+            "out_of_topic_solve_rate": 0,
+            "overall_solve_pct": 0
+          },
+          "entertainment": {
+            "words": 3,
+            "in_topic_solve_rate": 0.6666666666666666,
+            "out_of_topic_solve_rate": 0.3333333333333333,
+            "overall_solve_pct": 0.4444444444444444
+          },
+          "sports": {
+            "words": 3,
+            "in_topic_solve_rate": 0.6666666666666666,
+            "out_of_topic_solve_rate": 0.8333333333333334,
+            "overall_solve_pct": 0.7777777777777778
+          }
+        },
+        "headline_solve_rate": 0.7333333333333333,
+        "body_only_solve_rate": 0,
+        "solved_by_word": {
+          "1D": [
+            "entertainment_fan"
+          ],
+          "2A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "2D": null,
+          "3D": [
+            "entertainment_fan"
+          ],
+          "4A": null,
+          "5A": null,
+          "6D": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ],
+          "7A": [
+            "sports_fan",
+            "entertainment_fan",
+            "current_affairs_fan"
+          ]
+        },
+        "wrong_guesses": {
+          "4A": [
+            "BURNHAM"
+          ],
+          "5A": [
+            "ENNIGALDI"
+          ]
+        }
+      }
+    }
+  ]
+}

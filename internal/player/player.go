@@ -39,20 +39,27 @@ type PlayerClue struct {
 	Pattern   string `json:"pattern"`
 }
 
-// PlayerInput is the exact JSON payload serialized to the blind player LLM on each turn.
+// PlayerInput is the exact JSON payload serialized to the blind player LLM on each pass.
 type PlayerInput struct {
 	Persona   string             `json:"persona"`
+	Pass      int                `json:"pass"`
 	MissLimit int                `json:"miss_limit"`
 	News      []news.PersonaView `json:"news"`
 	Unsolved  []PlayerClue       `json:"unsolved"`
 }
 
-type guessResponse struct {
+type batchAttempt struct {
 	Word  string `json:"word"`
 	Guess string `json:"guess"`
 }
 
-// Agent runs the frozen, stateless, blind 3-persona crossword player.
+type batchResponse struct {
+	Attempts []batchAttempt `json:"attempts"`
+}
+
+// Agent runs the frozen, stateless, blind 3-persona crossword player using a 2-pass strategy:
+// Pass 1 commits confident guesses (ordered strongest-first); Pass 2 retries remaining clues
+// with crossing letters revealed by Pass 1 solves.
 type Agent struct {
 	llm   JSONCaller
 	model string
@@ -105,25 +112,17 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 	rawNews := bundle.ForPersona(persona)
 	newsView := make([]news.PersonaView, 0, len(rawNews))
 	for _, v := range rawNews {
-		if len(v.Body) > 120 {
-			v.Body = v.Body[:120]
+		if len(v.Body) > 160 {
+			v.Body = v.Body[:160]
 		}
 		newsView = append(newsView, v)
 	}
-	sysPrompt := fmt.Sprintf(
-		"You are %s playing a 9x9 news crossword. You have NO memory of previous puzzles. "+
-			"Use ONLY the provided news view, clues, and revealed crossing letters (pattern). "+
-			"Pick ONE unsolved word you are most confident about and provide an uppercase A-Z guess matching its exact length, "+
-			"or an empty string \"\" if you cannot solve it. Do not invent facts outside the provided news. "+
-			"Respond strictly with JSON: {\"word\":\"<id>\",\"guess\":\"<ANSWER or empty>\"}.",
-		personaDescriptions[persona],
-	)
 
 	var attempts []schema.Attempt
 	streak := 0
 	solved := 0
 
-	for len(remaining) > 0 && streak < limit {
+	for pass := 1; pass <= 2 && len(remaining) > 0 && streak < limit; pass++ {
 		unsolved := make([]PlayerClue, 0, len(remaining))
 		for _, id := range remaining {
 			w := wordsByID[id]
@@ -136,15 +135,17 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 			})
 		}
 
+		sysPrompt := buildSystemPrompt(persona, pass)
 		input := PlayerInput{
 			Persona:   persona,
+			Pass:      pass,
 			MissLimit: limit,
 			News:      newsView,
 			Unsolved:  unsolved,
 		}
 		payloadBytes, _ := json.Marshal(input)
 
-		var resp guessResponse
+		var resp batchResponse
 		err := a.llm.ChatJSON(ctx, llm.Request{
 			Role:        "player",
 			Model:       a.model,
@@ -157,28 +158,42 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 			return schema.Play{}, err
 		}
 
-		chosenID := strings.TrimSpace(resp.Word)
-		chosenIdx := indexOf(remaining, chosenID)
-		if chosenIdx == -1 {
-			// Guard against invalid or already-attempted word IDs.
-			chosenIdx = 0
-			chosenID = remaining[0]
+		// Record submitted guesses in order, keeping blanks deferred during Pass 1.
+		for _, item := range resp.Attempts {
+			if streak >= limit || len(remaining) == 0 {
+				break
+			}
+			id := strings.TrimSpace(item.Word)
+			idx := indexOf(remaining, id)
+			if idx == -1 {
+				continue
+			}
+			guess := strings.ToUpper(strings.TrimSpace(item.Guess))
+			if pass == 1 && guess == "" {
+				// Skip uncertain clues on Pass 1 so crossing letters can unlock them on Pass 2.
+				continue
+			}
+
+			remaining = append(remaining[:idx], remaining[idx+1:]...)
+			attempts = append(attempts, schema.Attempt{Word: id, Guess: guess})
+			target := wordsByID[id]
+			if guess == target.Answer {
+				solved++
+				streak = 0
+				revealWord(&board, target)
+			} else {
+				streak++
+			}
 		}
-		remaining = append(remaining[:chosenIdx], remaining[chosenIdx+1:]...)
 
-		guess := strings.ToUpper(strings.TrimSpace(resp.Guess))
-		attempts = append(attempts, schema.Attempt{
-			Word:  chosenID,
-			Guess: guess,
-		})
-
-		target := wordsByID[chosenID]
-		if guess == target.Answer {
-			solved++
-			streak = 0
-			revealWord(&board, target)
-		} else {
-			streak++
+		// On Pass 2 (final pass), any clue omitted by the LLM counts as an empty-guess miss.
+		if pass == 2 {
+			for len(remaining) > 0 && streak < limit {
+				id := remaining[0]
+				remaining = remaining[1:]
+				attempts = append(attempts, schema.Attempt{Word: id, Guess: ""})
+				streak++
+			}
 		}
 	}
 
@@ -188,6 +203,20 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 		GaveUp:      streak >= limit,
 		WordsSolved: solved,
 	}, nil
+}
+
+func buildSystemPrompt(persona string, pass int) string {
+	base := fmt.Sprintf(
+		"You are %s playing a 9x9 news crossword. You have NO memory of previous puzzles. "+
+			"Use ONLY the provided news view, clues, and revealed crossing letters (pattern). "+
+			"Do not invent facts outside the provided news. "+
+			"Respond strictly with JSON: {\"attempts\":[{\"word\":\"<id>\",\"guess\":\"<UPPERCASE A-Z or empty>\"}]}.",
+		personaDescriptions[persona],
+	)
+	if pass == 1 {
+		return base + " This is Pass 1: list ONLY the clues you are genuinely confident about, ordered from most confident to least confident. Leave unsure clues out so crossing letters can help in Pass 2."
+	}
+	return base + " This is Pass 2 (final pass): use the newly revealed crossing letter patterns to attempt every remaining unsolved clue. Use \"\" if you still cannot solve it."
 }
 
 func wordPattern(board *[schema.GridSize][schema.GridSize]byte, w schema.Word) string {
