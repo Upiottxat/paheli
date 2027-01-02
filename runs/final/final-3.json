@@ -1,0 +1,228 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "#ANDER#M#",
+    "#####U#U#",
+    "#B###S#S#",
+    "#R#B#S#T#",
+    "#UKRAINE#",
+    "#N#A#A#R#",
+    "#D#I##R##",
+    "###NOVA##",
+    "######E##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "ANDER",
+      "clue": "Quarter‑finalist who fell short to Smith in darts",
+      "topic": "sports",
+      "source": {
+        "title": "PDC world darts quarter-finals: Anderson v Smith, Joyce sails past Soutar, and more – live",
+        "url": "https://www.theguardian.com/sport/live/2027/jan/01/pdc-world-darts-quarter-finals-live-luke-littler-gary-anderson-ross-smith-luke-humphries",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "RUSSIA",
+      "clue": "Country accused of breaking the new‑year ceasefire",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Russia violated new year ceasefire killing six people, says Ukraine",
+        "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "MUSTER",
+      "clue": "ABC series about a new breed of hunting dogs",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘People said we couldn’t do this show with a huntaway’: meet the new breed coming to ABC’s Muster Dogs",
+        "url": "https://www.theguardian.com/tv-and-radio/2027/jan/02/abc-muster-dogs-new-breed-huntaway",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "BRUND",
+      "clue": "Former New Zealand coach replaced by Stephen Fleming",
+      "topic": "sports",
+      "source": {
+        "title": "Gus Atkinson says ‘there’s a lot more thought’ under new England regime",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/gus-atkinson-england-cricket-mccullum-fleming",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "BRAIN",
+      "clue": "Organ targeted by China’s AI containment law",
+      "topic": "current_affairs",
+      "source": {
+        "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+        "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "UKRAINE",
+      "clue": "Nation at the center of the novelist’s story",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Love, death and money: exiled novelist explores impact of Ukraine war on Russian society",
+        "url": "https://www.theguardian.com/world/2027/jan/01/russia-dmitry-glukhovsky-registration-ukraine-war",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "RAE",
+      "clue": "Fast bowler hailed by the Beige Brigade crowd",
+      "topic": "sports",
+      "source": {
+        "title": "New Zealand’s ‘Beige Brigade’ adding new noise to international Test cricket",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/new-zealand-beige-brigade-adding-new-noise-to-international-test-cricket",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "NOVA",
+      "clue": "Word used for fresh talent in the music article",
+      "topic": "entertainment",
+      "source": {
+        "title": "The musicians you need to know in 2027: ‘Leeds-tronica’ duo Kiosk dance with the ghosts of Cabaret Voltaire",
+        "url": "https://www.theguardian.com/culture/2027/jan/01/the-musicians-you-need-to-know-in-2027-leeds-tronica-duo-kiosk-dance-with-the-ghosts-of-cabaret-voltaire",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ANDERSON"
+        },
+        {
+          "word": "2D",
+          "guess": "UKRAINE"
+        },
+        {
+          "word": "3D",
+          "guess": "MUSTERDOGS"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ANDERSON"
+        },
+        {
+          "word": "6A",
+          "guess": "RUSSIA"
+        },
+        {
+          "word": "2D",
+          "guess": "UKRAINE"
+        },
+        {
+          "word": "3D",
+          "guess": "MUSTER"
+        },
+        {
+          "word": "4D",
+          "guess": "MURRY"
+        },
+        {
+          "word": "5D",
+          "guess": "BRAIN"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 2
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ANDERSON"
+        },
+        {
+          "word": "2D",
+          "guess": "RUSSIA"
+        },
+        {
+          "word": "3D",
+          "guess": "MUSTER"
+        },
+        {
+          "word": "4D",
+          "guess": "GRAHAM"
+        },
+        {
+          "word": "5D",
+          "guess": "BRAIN"
+        },
+        {
+          "word": "6A",
+          "guess": "RUSSIA"
+        },
+        {
+          "word": "7D",
+          "guess": "SOU"
+        },
+        {
+          "word": "8A",
+          "guess": "NOVA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

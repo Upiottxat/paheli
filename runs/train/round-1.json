@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-25",
+  "grid": [
+    "#BALDING#",
+    "##I######",
+    "FINLAND##",
+    "##T##A#H#",
+    "STRICTLY#",
+    "A#E##O#D#",
+    "L#E####R#",
+    "E######O#",
+    "##GELDING"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "BALDING",
+      "clue": "Broadcaster set to revamp a classic island‑song interview show",
+      "topic": "entertainment",
+      "source": {
+        "title": "Clare Balding will give a new lease of life to Desert Island Discs | Letters",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/clare-balding-will-give-a-new-lease-of-life-to-desert-island-discs",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "AINTREE",
+      "clue": "Historic venue where a low‑budget horse aims for a holiday miracle",
+      "topic": "sports",
+      "source": {
+        "title": "Lowly trainer aims for fairytale Christmas gift with Kingofthefrontier at Aintree",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/lowly-trainer-john-dawson-fairytale-christmas-gift-kingofthefrontier-aintree-horse-racing",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "FINLAND",
+      "clue": "Nordic state reporting an aerial incursion blamed on a rival power",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+        "url": "https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "NATO",
+      "clue": "Alliance pledging tougher shields after a northern air breach",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+        "url": "https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "HYDRON",
+      "clue": "Gelding favored to clinch a Christmas‑time race at Charm Park",
+      "topic": "sports",
+      "source": {
+        "title": "Lowly trainer aims for fairytale Christmas gift with Kingofthefrontier at Aintree",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/lowly-trainer-john-dawson-fairytale-christmas-gift-kingofthefrontier-aintree-horse-racing",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "STRICTLY",
+      "clue": "Annual dance extravaganza promises glitter and jolly steps",
+      "topic": "entertainment",
+      "source": {
+        "title": "Strictly Come Dancing Christmas Special 2026 – join in the cha-cha-chat",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/strictly-come-dancing-christmas-special-2026-join-in-the-cha-cha-chat",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "SALE",
+      "clue": "Northern rugby club revels in unexpected victory this season",
+      "topic": "sports",
+      "source": {
+        "title": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "GELDING",
+      "clue": "Male horse aiming for a Christmas victory at Aintree",
+      "topic": "sports",
+      "source": {
+        "title": "Lowly trainer aims for fairytale Christmas gift with Kingofthefrontier at Aintree",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/lowly-trainer-john-dawson-fairytale-christmas-gift-kingofthefrontier-aintree-horse-racing",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "AINTREE"
+        },
+        {
+          "word": "3A",
+          "guess": "FINLAND"
+        },
+        {
+          "word": "4D",
+          "guess": "NATO"
+        },
+        {
+          "word": "5D",
+          "guess": "HYDRAT"
+        },
+        {
+          "word": "6A",
+          "guess": "STRICTLY"
+        },
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "7A",
+          "guess": "HYDRAT"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "AINTREE"
+        },
+        {
+          "word": "3A",
+          "guess": "FINLAND"
+        },
+        {
+          "word": "4D",
+          "guess": "NATO"
+        },
+        {
+          "word": "6A",
+          "guess": "STRICTLY"
+        },
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "NATO"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "AINTREE"
+        },
+        {
+          "word": "3A",
+          "guess": "FINLAND"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "SALE"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

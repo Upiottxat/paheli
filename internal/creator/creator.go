@@ -70,39 +70,52 @@ func (a *Agent) Create(ctx context.Context, puzzleID string, bundle news.DayBund
 	}
 
 	sysPrompt := "You are an expert daily news crossword creator. Return strictly valid JSON."
-	userPrompt := buildPrompt(bundle, brief)
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		useBrief := brief
+		extraNote := ""
+		if attempt > 0 {
+			useBrief.MinWordLength = 3
+			useBrief.MaxWordLength = schema.GridSize
+			extraNote = "\nIMPORTANT: Provide at least 35 distinct, SHORT (3-7 letter), common-vowel English words (A, E, I, O, R, S, T, N) so they intersect easily in a 9x9 grid. Make sure NO clue contains its answer string.\n"
+		}
 
-	var resp rawCandidatesResponse
-	err := a.llm.ChatJSON(ctx, llm.Request{
-		Role:        "creator",
-		Model:       a.model,
-		System:      sysPrompt,
-		User:        userPrompt,
-		Temperature: 0.4,
-		MaxTokens:   2500,
-	}, &resp)
-	if err != nil {
-		return schema.Puzzle{}, fmt.Errorf("creator: llm extract candidates: %w", err)
+		var resp rawCandidatesResponse
+		err := a.llm.ChatJSON(ctx, llm.Request{
+			Role:        "creator",
+			Model:       a.model,
+			System:      sysPrompt,
+			User:        buildPrompt(bundle, useBrief) + extraNote,
+			Temperature: 0.4 + float64(attempt)*0.15,
+			MaxTokens:   2500,
+		}, &resp)
+		if err != nil {
+			lastErr = fmt.Errorf("creator: llm extract candidates: %w", err)
+			if attempt == 0 {
+				return schema.Puzzle{}, lastErr
+			}
+			continue
+		}
+
+		candidates := sanitizeCandidates(resp, articlesByID, bundle.Date, useBrief)
+		gridRows, words, err := grid.Build(puzzleID, bundle.Date, candidates, grid.Options{
+			TargetTopics:        useBrief.TopicTargets,
+			TargetHeadlineShare: useBrief.TargetHeadlineShare,
+			MaxSolutions:        80,
+			TimeBudget:          3 * time.Second,
+		})
+		if err == nil {
+			return schema.Puzzle{
+				PuzzleID: puzzleID,
+				NewsDate: bundle.Date,
+				Grid:     gridRows,
+				Words:    words,
+				Plays:    []schema.Play{},
+			}, nil
+		}
+		lastErr = fmt.Errorf("creator: %w (sanitized=%d)", err, len(candidates))
 	}
-
-	candidates := sanitizeCandidates(resp, articlesByID, bundle.Date, brief)
-	gridRows, words, err := grid.Build(puzzleID, bundle.Date, candidates, grid.Options{
-		TargetTopics:        brief.TopicTargets,
-		TargetHeadlineShare: brief.TargetHeadlineShare,
-		MaxSolutions:        60,
-		TimeBudget:          2 * time.Second,
-	})
-	if err != nil {
-		return schema.Puzzle{}, fmt.Errorf("creator: %w", err)
-	}
-
-	return schema.Puzzle{
-		PuzzleID: puzzleID,
-		NewsDate: bundle.Date,
-		Grid:     gridRows,
-		Words:    words,
-		Plays:    []schema.Play{},
-	}, nil
+	return schema.Puzzle{}, lastErr
 }
 
 func buildPrompt(bundle news.DayBundle, brief Brief) string {

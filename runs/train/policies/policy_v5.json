@@ -1,0 +1,27 @@
+{
+  "version": 5,
+  "topic_targets": {
+    "current_affairs": 3,
+    "entertainment": 2,
+    "other": 0,
+    "sports": 3
+  },
+  "target_headline_share": 0.5,
+  "min_word_length": 3,
+  "max_word_length": 8,
+  "clue_difficulty": "easy",
+  "clue_rules": [
+    "Write concise clues tied to the day’s news.",
+    "For current‑affairs, keep language straightforward and add a concrete detail.",
+    "Include a recognizable team or athlete name in every sports clue.",
+    "Reference a well‑known title, celebrity or pop‑culture hook in entertainment clues.",
+    "Use a single synonym or indirect reference to shift from easy to medium only when needed."
+  ],
+  "candidate_rules": [
+    "Prioritize concrete nouns or verbs central to the article.",
+    "Allow proper nouns and common phrases for current‑affairs entries.",
+    "Select team names or athlete surnames for sports entries.",
+    "Choose popular titles, artist names or franchise references for entertainment entries."
+  ],
+  "rationale": "Adding a third sports slot restores the fan’s ceiling (3 slots × 100 % in‑topic solves) and reduces miss‑streak risk. Raising current‑affairs to three slots gives the fan enough opportunities to hit its 4‑5 solve target while the shift to easy clues improves its zero in‑topic solve rate. Reducing entertainment to two slots keeps its total solves stable because it already meets its target, freeing slots for weaker topics. Lowering headline share to 0.5 forces more body clues, addressing the 0 % body‑only solve rate. Setting clue difficulty to easy directly tackles the current‑affairs difficulty issue without harming sports or entertainment performance."
+}

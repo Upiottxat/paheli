@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "topic_targets": {
+    "current_affairs": 3,
+    "entertainment": 3,
+    "other": 0,
+    "sports": 2
+  },
+  "target_headline_share": 0.6,
+  "min_word_length": 3,
+  "max_word_length": 8,
+  "clue_difficulty": "easy",
+  "clue_rules": [
+    "Write concise, clear clues tied to that day's news.",
+    "Prefer straightforward language for current‑affairs clues to lower difficulty."
+  ],
+  "candidate_rules": [
+    "Choose concrete nouns or verbs central to the article.",
+    "For current‑affairs entries, allow proper nouns and common phrases to increase hit rate."
+  ],
+  "rationale": "Boosting current_affairs target to 3 adds the missing word count, while reducing 'other' frees slots for high‑interest topics. Raising headline share to 0.6 encourages more headline‑based clues, which have shown a 78% solve rate. Dropping clue difficulty to easy helps the current_affairs_fan overcome the observed miss streak without harming sports or entertainment performance."
+}

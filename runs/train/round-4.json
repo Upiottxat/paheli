@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#B#J#P#T#",
+    "#R#I#A#R#",
+    "RAIL#T#E#",
+    "#Z#L#E#S#",
+    "HISTORIC#",
+    "#L#O###O#",
+    "###W##B##",
+    "##ENGLAND",
+    "######Y##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BRAZIL",
+      "clue": "Largest Latin‑American democracy condemning the Cuba attack",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Brazil leads leftwing Latin America in denouncing Trump’s Cuba attack",
+        "url": "https://www.theguardian.com/world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "JILLTOWN",
+      "clue": "Actress remembered for a 1970s BBC serial role",
+      "topic": "entertainment",
+      "source": {
+        "title": "Jill Townsend obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/jill-townsend-obituary",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "PATER",
+      "clue": "Teenage full‑back who dazzled at Twickenham",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager Pater steers Northampton past Harlequins in Twickenham thriller",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/harlequins-northampton-prem-rugby-union-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "TRESCO",
+      "clue": "Ex‑England opener urging a special chase",
+      "topic": "sports",
+      "source": {
+        "title": "Bullish Trescothick feels England can still do ‘something special’ against South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "RAIL",
+      "clue": "Transport link mentioned in the Cuban drone claim story",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump claims Cuban drones posed a threat to the US. Not everyone is convinced",
+        "url": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "HISTORIC",
+      "clue": "Adjective describing the 1962 raid flashback",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Flashbacks to 1962: Havana raid stirs memories of Cuban missile crisis",
+        "url": "https://www.theguardian.com/world/2026/dec/28/from-blockade-to-bombing-how-the-us-returned-to-combat-in-cuba",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 7,
+      "answer": "BAY",
+      "clue": "Body of water in the title of a shoegaze album",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shoegaze rippers, raw gay anthems – and is this Dexys’ last stand? Five-star albums you may have missed this year",
+        "url": "https://www.theguardian.com/music/2026/dec/28/five-star-albums-2026-dexys-star-moles-alewya",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "ENGLAND",
+      "clue": "Team hoping for something special against South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "Bullish Trescothick feels England can still do ‘something special’ against South Africa",
+        "url": "https://www.theguardian.com/sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BRAZIL"
+        },
+        {
+          "word": "3D",
+          "guess": "PATER"
+        },
+        {
+          "word": "6A",
+          "guess": "HISTORIC"
+        },
+        {
+          "word": "7D",
+          "guess": "SEA"
+        },
+        {
+          "word": "8A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "TRESCO"
+        },
+        {
+          "word": "5A",
+          "guess": "RAIL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BRAZIL"
+        },
+        {
+          "word": "5A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "8A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "PATER"
+        },
+        {
+          "word": "4D",
+          "guess": "TRESCO"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7D",
+          "guess": "BAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BRAZIL"
+        },
+        {
+          "word": "3D",
+          "guess": "PATER"
+        },
+        {
+          "word": "4D",
+          "guess": "TRESCO"
+        },
+        {
+          "word": "8A",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "RAIL"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7D",
+          "guess": "BAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

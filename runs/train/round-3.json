@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-27",
+  "grid": [
+    "JETS#D#E#",
+    "###A#I#I#",
+    "###R#C#S#",
+    "#C#A#K#E#",
+    "#AICHERN#",
+    "#M#E#N#K#",
+    "LEON#S#O#",
+    "#R#######",
+    "BOLLY####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "JETS",
+      "clue": "Team that thrashed the Patriots in week 16 action",
+      "topic": "sports",
+      "source": {
+        "title": "NFL week 16 live: Ravens edge Browns, Panthers beat Steelers, Jets thrash Patriots – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/27/nfl-week-16-live-browns-v-ravens-panthers-v-steelers-patriots-v-jets-and-more-live",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SARACEN",
+      "clue": "London club that lost to Exeter in a Christmas clash",
+      "topic": "sports",
+      "source": {
+        "title": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/exeter-saracens-prem-rugby-union-match-report",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "DICKENS",
+      "clue": "Author whose novel adaptation was reviewed as bleak",
+      "topic": "entertainment",
+      "source": {
+        "title": "A Tale of Two Cities review – there are no best of times in this dire Dickens adaptation",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/a-tale-of-two-cities-review-bbc-kit-harrington-dickens-adaptation",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "EISENKO",
+      "clue": "New Israeli prime minister promising firm action after protests",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Eisenkot promises ‘firm action’ after more violent protests by Netanyahu supporters",
+        "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "CAMERO",
+      "clue": "Country where a stadium crush claimed dozens of lives",
+      "topic": "current_affairs",
+      "source": {
+        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "AICHERN",
+      "clue": "Letter warning about a potential AI disaster",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Britain’s safeguards against AI attacks are too weak | Letters",
+        "url": "https://www.theguardian.com/technology/2026/dec/27/britains-safeguards-against-ai-attacks-are-too-weak",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "LEON",
+      "clue": "First name of a famous French‑Congolese rapper (partial)",
+      "topic": "current_affairs",
+      "source": {
+        "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+        "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "BOLLY",
+      "clue": "Short form for the Indian film industry facing a cut controversy",
+      "topic": "entertainment",
+      "source": {
+        "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
+        "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "JETS"
+        },
+        {
+          "word": "2D",
+          "guess": "SARACENS"
+        },
+        {
+          "word": "3D",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "4D",
+          "guess": "NETANYAHU"
+        },
+        {
+          "word": "5D",
+          "guess": "CAMEROON"
+        },
+        {
+          "word": "6A",
+          "guess": "LETTER"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "JETS"
+        },
+        {
+          "word": "2D",
+          "guess": "SLADE"
+        },
+        {
+          "word": "3D",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "4D",
+          "guess": "NETANYAHU"
+        },
+        {
+          "word": "5D",
+          "guess": "CAMEROON"
+        },
+        {
+          "word": "8A",
+          "guess": "BOLLY"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "YVON"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "JETS"
+        },
+        {
+          "word": "2D",
+          "guess": "CHIEFS"
+        },
+        {
+          "word": "3D",
+          "guess": "DICKENS"
+        },
+        {
+          "word": "4D",
+          "guess": "EISENKOT"
+        },
+        {
+          "word": "5D",
+          "guess": "CAMEROON"
+        },
+        {
+          "word": "7A",
+          "guess": "TIAK"
+        },
+        {
+          "word": "8A",
+          "guess": "BOLLY"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

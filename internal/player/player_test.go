@@ -16,8 +16,8 @@ import (
 type recordingLLM struct {
 	inputs  []PlayerInput
 	rawUser []string
-	replies []guessResponse
-	errAt   int // 1-indexed call to fail, 0 = never
+	replies []batchResponse
+	errAt   int
 	calls   int
 }
 
@@ -32,7 +32,7 @@ func (r *recordingLLM) ChatJSON(_ context.Context, req llm.Request, out any) err
 		return err
 	}
 	r.inputs = append(r.inputs, in)
-	rep := guessResponse{Word: "", Guess: ""}
+	var rep batchResponse
 	if r.calls-1 < len(r.replies) {
 		rep = r.replies[r.calls-1]
 	}
@@ -61,13 +61,18 @@ func samplePuzzleAndNews(t *testing.T) (schema.Puzzle, news.DayBundle) {
 func TestPlayPersonaBlindnessAndCrossingReveal(t *testing.T) {
 	p, b := samplePuzzleAndNews(t)
 	rec := &recordingLLM{
-		replies: []guessResponse{
-			{Word: "1D", Guess: "TRAILER"}, // correct -> reveals crossing letters on 3A (starts with A at col 1? No, 1D row 3 col 1 is 'A'!)
-			{Word: "3A", Guess: "ALBUM"},
-			{Word: "BAD_ID", Guess: "WRONG"}, // invalid ID -> harness falls back to first remaining word (2D)
-			{Word: "4D", Guess: ""},
-			{Word: "5D", Guess: ""}, // 3rd miss in a row for sports_fan -> must stop!
-			{Word: "6D", Guess: "MERGER"},
+		replies: []batchResponse{
+			{Attempts: []batchAttempt{
+				{Word: "1D", Guess: "TRAILER"},  // correct -> reveals 'A' at start of 3A!
+				{Word: "BAD_ID", Guess: "NOPE"}, // ignored safely
+				{Word: "3A", Guess: ""},         // deferred to Pass 2
+			}},
+			{Attempts: []batchAttempt{
+				{Word: "3A", Guess: "ALBUM"}, // solved on Pass 2 with revealed pattern A____
+				{Word: "2D", Guess: "WRONG"},
+				{Word: "4D", Guess: ""},
+				{Word: "5D", Guess: ""}, // 3rd miss in a row for sports_fan -> stop!
+			}},
 		},
 	}
 
@@ -80,7 +85,7 @@ func TestPlayPersonaBlindnessAndCrossingReveal(t *testing.T) {
 		t.Fatalf("unexpected play result: %+v", play)
 	}
 
-	// Verify strict blindness: no answer, topic, or source URL in outbound prompt.
+	// Verify strict blindness on Pass 1 payload.
 	firstPayload := rec.rawUser[0]
 	for _, w := range p.Words {
 		if strings.Contains(firstPayload, w.Answer) {
@@ -97,24 +102,24 @@ func TestPlayPersonaBlindnessAndCrossingReveal(t *testing.T) {
 		t.Fatal("sports_fan should receive sports full article body")
 	}
 
-	// Verify crossing letter reveal: after solving 1D ("TRAILER"), 3A must show "A____" on turn 2.
+	// Verify crossing letter reveal on Pass 2: 3A must show A____ after 1D ("TRAILER").
 	found3A := false
 	for _, c := range rec.inputs[1].Unsolved {
 		if c.ID == "3A" {
 			found3A = true
 			if c.Pattern != "A____" {
-				t.Fatalf("expected 3A pattern A____ after solving 1D, got %q", c.Pattern)
+				t.Fatalf("expected 3A pattern A____ on Pass 2, got %q", c.Pattern)
 			}
 		}
 	}
 	if !found3A {
-		t.Fatal("expected 3A to still be unsolved on turn 2")
+		t.Fatal("expected 3A to still be unsolved entering Pass 2")
 	}
 }
 
 func TestPlayAllValidatesAgainstSchema(t *testing.T) {
 	p, b := samplePuzzleAndNews(t)
-	// Always pass empty guess so each persona hits its exact miss limit: 3, 4, 6.
+	// Empty responses on both passes: remaining clues become "" misses on Pass 2 until limit (3, 4, 6).
 	rec := &recordingLLM{}
 	agent := New(rec, "gpt-test")
 	plays, err := agent.PlayAll(context.Background(), p, b)

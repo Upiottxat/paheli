@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "topic_targets": {
+    "current_affairs": 4,
+    "entertainment": 2,
+    "other": 0,
+    "sports": 2
+  },
+  "target_headline_share": 0.6,
+  "min_word_length": 3,
+  "max_word_length": 8,
+  "clue_difficulty": "easy",
+  "clue_rules": [
+    "Write concise, clear clues tied to that day's news.",
+    "Prefer straightforward language for current‑affairs clues to keep difficulty low.",
+    "For sports clues, include a recognizable team or athlete name to boost in‑topic solve rate."
+  ],
+  "candidate_rules": [
+    "Choose concrete nouns or verbs central to the article.",
+    "Allow proper nouns and common phrases for current‑affairs entries.",
+    "For sports entries, prioritize proper nouns (team names, athlete surnames) to increase hit probability."
+  ],
+  "rationale": "Raising sports to 3 and current_affairs to 4 adds more high‑interest slots, directly addressing their sub‑50% in‑topic solve rates while keeping entertainment steady. Maintaining the headline share at 0.6 leverages the strong 83% headline solve rate. Keeping clues easy preserves the current fan performance, and the added sports‑specific rule targets the observed weakness without harming other topics."
+}

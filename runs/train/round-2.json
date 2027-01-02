@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#PREM####",
+    "#O###KYIV",
+    "#DRUG##C#",
+    "#C###R#E#",
+    "BACKLASH#",
+    "#S###C#O#",
+    "#T###E#U#",
+    "#S#####S#",
+    "##ALJAZER"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "PREM",
+      "clue": "League Gloucester entered the top four of",
+      "topic": "sports",
+      "source": {
+        "title": "Gloucester roar into Prem top four after red mist descends on Sale",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/sale-gloucester-prem-rugby-union-match-report",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "PODCASTS",
+      "clue": "What the article suggests for long summer drives",
+      "topic": "entertainment",
+      "source": {
+        "title": "Chats with strangers, ‘rise and grind’ AI agents and a ‘poop knife’: 19 podcasts to get you through long summer drives",
+        "url": "https://www.theguardian.com/media/2026/dec/27/chats-with-strangers-rise-and-grind-ai-agents-and-a-poop-knife-19-podcasts-to-get-you-through-long-summer-drives",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 6,
+      "answer": "KYIV",
+      "clue": "Capital hit by missiles after a Christmas ceasefire",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+        "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "ICEHOUSE",
+      "clue": "Band of Iva Davies mentioned in a 2026 interview",
+      "topic": "entertainment",
+      "source": {
+        "title": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
+        "url": "https://www.theguardian.com/culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "DRUG",
+      "clue": "Substance blamed for harming the UK economy",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head on",
+        "url": "https://www.theguardian.com/business/2026/dec/26/drugs-britain-economy-burnham-10-year-plan",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "RACE",
+      "clue": "General Briar's early position in the chase",
+      "topic": "sports",
+      "source": {
+        "title": "Lulamba wins King George VI Chase at Kempton: Boxing Day horse racing – as it happened",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/26/king-george-vi-chase-kempton-boxing-day-horse-racing-live",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "BACKLASH",
+      "clue": "Public reaction to big tech in 2026",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The year the big tech backlash got real",
+        "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ALJAZER",
+      "clue": "Network banned by Pakistan in 2026",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+        "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PREM"
+        },
+        {
+          "word": "2A",
+          "guess": "KYIV"
+        },
+        {
+          "word": "3D",
+          "guess": "ICEHOUSE"
+        },
+        {
+          "word": "4A",
+          "guess": "DRUGS"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEERA"
+        },
+        {
+          "word": "1D",
+          "guess": "PODCASTS"
+        },
+        {
+          "word": "5D",
+          "guess": "LEAD"
+        },
+        {
+          "word": "6A",
+          "guess": "BACKLASH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PREM"
+        },
+        {
+          "word": "2A",
+          "guess": "KYIV"
+        },
+        {
+          "word": "3D",
+          "guess": "ICEHOUSE"
+        },
+        {
+          "word": "4A",
+          "guess": "DRUGS"
+        },
+        {
+          "word": "5D",
+          "guess": "LEAD"
+        },
+        {
+          "word": "6A",
+          "guess": "BACKLASH"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEERA"
+        },
+        {
+          "word": "1D",
+          "guess": "PODCASTS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PREM"
+        },
+        {
+          "word": "2A",
+          "guess": "KYIV"
+        },
+        {
+          "word": "3D",
+          "guess": "ICEHOUSE"
+        },
+        {
+          "word": "4A",
+          "guess": "DRUGS"
+        },
+        {
+          "word": "5D",
+          "guess": "LEAD"
+        },
+        {
+          "word": "6A",
+          "guess": "BACKLASH"
+        },
+        {
+          "word": "1D",
+          "guess": "PODCASTS"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
