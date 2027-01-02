@@ -79,6 +79,7 @@ func (a *Agent) Create(ctx context.Context, puzzleID string, bundle news.DayBund
 		System:      sysPrompt,
 		User:        userPrompt,
 		Temperature: 0.4,
+		MaxTokens:   2500,
 	}, &resp)
 	if err != nil {
 		return schema.Puzzle{}, fmt.Errorf("creator: llm extract candidates: %w", err)
@@ -112,10 +113,15 @@ func buildPrompt(bundle news.DayBundle, brief Brief) string {
 		Body  string `json:"body"`
 	}
 	slim := make([]slimArticle, 0, len(bundle.Articles))
+	perTopic := map[string]int{}
 	for _, a := range bundle.Articles {
+		if perTopic[a.Topic] >= 5 {
+			continue
+		}
+		perTopic[a.Topic]++
 		body := a.Body
-		if len(body) > 500 {
-			body = body[:500]
+		if len(body) > 180 {
+			body = body[:180]
 		}
 		slim = append(slim, slimArticle{ID: a.ID, Topic: a.Topic, Title: a.Title, Body: body})
 	}

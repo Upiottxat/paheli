@@ -189,3 +189,57 @@ func TestExtractJSONObject(t *testing.T) {
 		t.Fatalf("unexpected passthrough: %q", got)
 	}
 }
+
+func TestChatJSONValidateFailedAndReasoningEffort(t *testing.T) {
+	var calls int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		n := atomic.AddInt32(&calls, 1)
+		if n == 1 {
+			var req chatRequest
+			_ = json.NewDecoder(r.Body).Decode(&req)
+			if req.ReasoningEffort != "low" {
+				t.Errorf("expected reasoning_effort=low for gpt-oss, got %q", req.ReasoningEffort)
+			}
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte(`{"error":{"code":"json_validate_failed"}}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"choices":[{"message":{"content":"{\"ok\":true}"}}]}`))
+	}))
+	defer srv.Close()
+
+	c := New(srv.URL, "k", 5*time.Second, 0)
+	var out struct {
+		OK bool `json:"ok"`
+	}
+	if err := c.ChatJSON(context.Background(), Request{Model: "openai/gpt-oss-20b"}, &out); err != nil {
+		t.Fatalf("expected json_validate_failed fallback to succeed, got %v", err)
+	}
+	if !out.OK || atomic.LoadInt32(&calls) != 2 {
+		t.Fatalf("unexpected ok=%v calls=%d", out.OK, calls)
+	}
+}
+
+func TestChatJSONEmptyContentRetry(t *testing.T) {
+	var calls int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		n := atomic.AddInt32(&calls, 1)
+		if n == 1 {
+			_, _ = w.Write([]byte(`{"choices":[{"message":{"content":""}}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"choices":[{"message":{"content":"{\"ok\":true}"}}]}`))
+	}))
+	defer srv.Close()
+
+	c := New(srv.URL, "k", 5*time.Second, 0)
+	var out struct {
+		OK bool `json:"ok"`
+	}
+	if err := c.ChatJSON(context.Background(), Request{Model: "m"}, &out); err != nil {
+		t.Fatalf("expected empty content retry to succeed, got %v", err)
+	}
+	if !out.OK || atomic.LoadInt32(&calls) != 2 {
+		t.Fatalf("unexpected ok=%v calls=%d", out.OK, calls)
+	}
+}

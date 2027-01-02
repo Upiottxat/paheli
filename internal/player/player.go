@@ -102,7 +102,14 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 		}
 	}
 
-	newsView := bundle.ForPersona(persona)
+	rawNews := bundle.ForPersona(persona)
+	newsView := make([]news.PersonaView, 0, len(rawNews))
+	for _, v := range rawNews {
+		if len(v.Body) > 120 {
+			v.Body = v.Body[:120]
+		}
+		newsView = append(newsView, v)
+	}
 	sysPrompt := fmt.Sprintf(
 		"You are %s playing a 9x9 news crossword. You have NO memory of previous puzzles. "+
 			"Use ONLY the provided news view, clues, and revealed crossing letters (pattern). "+
@@ -144,6 +151,7 @@ func (a *Agent) PlayPersona(ctx context.Context, persona string, puzzle schema.P
 			System:      sysPrompt,
 			User:        string(payloadBytes),
 			Temperature: 0.0,
+			MaxTokens:   1024,
 		}, &resp)
 		if err != nil {
 			return schema.Play{}, err
